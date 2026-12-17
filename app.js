@@ -7,6 +7,7 @@ const authRouter = require("./routes/auth");
 const userRouter = require("./routes/users");
 const articleRouter = require("./routes/articles");
 const errorHandler = require("./middlewares/error-handler");
+const cors = require("cors");
 const { requestLogger, errorLogger } = require("./middlewares/logger");
 
 const app = express();
@@ -21,8 +22,8 @@ mongoose
 
 app.use(express.json());
 app.use(requestLogger);
+app.use(cors());
 app.use(authRouter);
-
 app.use(auth);
 app.use("/users", userRouter);
 app.use("/articles", articleRouter);
